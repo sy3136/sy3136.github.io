@@ -33,6 +33,22 @@ const TagLink = styled.div`
   }
 `
 
+const PlainTags = styled.div`
+  margin-bottom: 16px;
+  font-size: 14px;
+
+  & a {
+    margin-right: 12px;
+    color: ${props => props.theme.colors.tertiaryText};
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  & a:hover {
+    color: ${props => props.theme.colors.text};
+  }
+`
+
 const spaceToDash = text => {
   return text.replace(/\s+/g, "-")
 }
@@ -42,13 +58,13 @@ const TagList = ({ tagList, count, selected }) => {
 
   if (!count) {
     return (
-      <TagListWrapper>
+      <PlainTags>
         {tagList.map((tag, i) => (
           <Link key={JSON.stringify({ tag, i })} to={`/tags?q=${tag}`}>
-            <TagLink>{spaceToDash(tag)}</TagLink>
+            #{spaceToDash(tag)}
           </Link>
         ))}
-      </TagListWrapper>
+      </PlainTags>
     )
   }
 

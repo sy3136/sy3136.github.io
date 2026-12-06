@@ -15,15 +15,21 @@ const Wrapper = styled.div`
 
 const ArticleTitle = styled.h1`
   margin-bottom: 25.6px;
-  line-height: 1.2;
-  font-size: 44.8px;
-  font-weight: 700;
+  line-height: 1.3;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  word-break: keep-all;
+
+  @media (max-width: 768px) {
+    font-size: 28px;
+  }
   color: ${props => props.theme.colors.text};
 `
 
 const Information = styled.div`
-  margin-bottom: 32px;
-  font-size: 16px;
+  margin-bottom: 20px;
+  font-size: 14px;
 `
 
 const Author = styled.span`
@@ -41,9 +47,9 @@ const Header = ({ title, date, tags, minToRead }) => {
     <Wrapper>
       <ArticleTitle> {title} </ArticleTitle>
       <Information>
-        <Author> @{author} </Author>
-        <Date>· {date} </Date>
-        <Date>· {minToRead} min read </Date>
+        <Author>{author}</Author>
+        <Date> · {date}</Date>
+        <Date> · {minToRead}분 분량</Date>
       </Information>
       {tags && <TagList tagList={tags} />}
       <Divider mt="0" />

@@ -12,6 +12,8 @@ const GRAY0 = "#f8f9fa"
 export const light = {
   name: "light",
   colors: {
+    accent: "#2a5bd7",
+    selection: "rgba(42, 91, 215, 0.16)",
     bodyBackground: "#ffffff",
     text: GRAY9,
     secondaryText: GRAY7,
@@ -50,7 +52,9 @@ export const light = {
 export const dark = {
   name: "dark",
   colors: {
-    bodyBackground: GRAY9,
+    accent: "#8fb0ff",
+    selection: "rgba(143, 176, 255, 0.24)",
+    bodyBackground: "#151515",
     text: GRAY0,
     secondaryText: GRAY4,
     tertiaryText: GRAY5,
@@ -61,7 +65,7 @@ export const dark = {
     background: GRAY8,
     icon: GRAY5,
     divider: GRAY8,
-    headerBackground: "rgba(25, 25, 25, 0.85)",
+    headerBackground: "rgba(21, 21, 21, 0.85)",
     headerShadow: "rgba(150, 150, 150, 0.08)",
     inlineCodeBackground: GRAY8,
     inlineCodeBackgroundDarker: GRAY7,

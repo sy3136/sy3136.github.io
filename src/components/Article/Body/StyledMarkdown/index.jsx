@@ -2,9 +2,10 @@ import styled from "styled-components"
 
 const StyledMarkdown = styled.div`
   & {
-    font-size: 16.7px;
+    font-size: 17px;
     color: ${props => props.theme.colors.text};
-    line-height: 1.73;
+    line-height: 1.85;
+    letter-spacing: -0.003em;
     overflow: hidden;
   }
 
@@ -24,12 +25,13 @@ const StyledMarkdown = styled.div`
   & img,
   & .katex-display {
     margin-top: 0;
-    margin-bottom: 24px;
+    margin-bottom: 26px;
   }
 
   & p {
-    overflow-x: scroll;
-    word-break: break-all;
+    overflow-x: auto;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
 
     ::-webkit-scrollbar {
       display: none;
@@ -46,15 +48,18 @@ const StyledMarkdown = styled.div`
   }
 
   & h2 {
-    margin-top: 100px;
-    margin-bottom: 24px;
-    font-size: 28px;
+    margin-top: 72px;
+    margin-bottom: 20px;
+    font-size: 25px;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
   }
 
   & h3 {
-    margin-top: 70px;
-    margin-bottom: 20px;
-    font-size: 22.4px;
+    margin-top: 48px;
+    margin-bottom: 16px;
+    font-size: 20px;
+    letter-spacing: -0.015em;
   }
 
   & h4 {
@@ -218,13 +223,39 @@ const StyledMarkdown = styled.div`
   }
 
   & a {
-    padding: 1.6px 0;
-    color: ${props => props.theme.colors.text};
+    color: ${props => props.theme.colors.accent};
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
   }
 
   & a:hover {
-    background-color: ${props => props.theme.colors.text};
-    color: ${props => props.theme.colors.hoveredLinkText};
+    text-decoration-thickness: 2px;
+  }
+
+  /* 그림 캡션: 이미지 바로 다음 줄의 *그림 N. …* 문단 */
+  & > p:has(> img) {
+    margin-bottom: 6px;
+  }
+
+  /* 파이프라인 그림(흑백, 투명 바탕)은 밝은 바탕용이라 다크 테마에서 반전한다 */
+  & img[src*="figure-"] {
+    filter: ${props =>
+      props.theme.name === "dark" ? "invert(0.9) hue-rotate(180deg)" : "none"};
+  }
+
+  & p > em:only-child {
+    display: block;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+    color: ${props => props.theme.colors.tertiaryText};
+  }
+
+  & p > img,
+  & > p > a > img {
+    margin-top: 8px;
   }
 `
 

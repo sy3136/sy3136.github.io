@@ -99,7 +99,7 @@ export const pageQuery = graphql`
           slug
         }
         frontmatter {
-          date(formatString: "MMMM DD, YYYY")
+          date(formatString: "YYYY. MM. DD.")
           update(formatString: "MMM DD, YYYY")
           title
           tags

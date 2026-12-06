@@ -2,12 +2,13 @@ import React from "react"
 import styled from "styled-components"
 
 const Wrapper = styled.h1`
-  margin-bottom: 24px;
+  margin-bottom: 10px;
   font-size: ${props => props.size};
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
   color: ${props => props.theme.colors.text};
-  word-break: break-all;
+  word-break: keep-all;
 
   & > a {
     text-decoration: none;
@@ -22,9 +23,9 @@ const Wrapper = styled.h1`
 
 const Title = ({ size, children }) => {
   const sizes = {
-    sm: "19.2px",
-    md: "25.6px",
-    bg: "33.6px",
+    sm: "19px",
+    md: "23px",
+    bg: "25px",
   }
 
   return <Wrapper size={sizes[size]}> {children} </Wrapper>

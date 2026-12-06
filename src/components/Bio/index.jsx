@@ -47,9 +47,10 @@ const Profile = styled.div`
 `
 
 const Author = styled.div`
-  margin-bottom: 4.8px;
-  font-size: 24px;
-  font-weight: 700;
+  margin-bottom: 6px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   color: ${props => props.theme.colors.text};
 `
 
@@ -66,8 +67,8 @@ const LinksWrapper = styled.div`
   }
 
   & svg {
-    width: 25.6px;
-    height: 25.6px;
+    width: 20px;
+    height: 20px;
     cursor: pointer;
   }
 
@@ -108,9 +109,8 @@ const Bio = () => {
 
   return (
     <BioWrapper id="bio">
-      <Profile />
       <div>
-        <Author>@{author}</Author>
+        <Author>{author}</Author>
         <Description>{description}</Description>
         <LinksWrapper>
           <Link link={github}>

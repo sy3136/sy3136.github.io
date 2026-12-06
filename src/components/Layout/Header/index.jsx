@@ -44,10 +44,9 @@ const Inner = styled.div`
 `
 
 const BlogTitle = styled.span`
-  letter-spacing: -1px;
-  font-family: "Source Code Pro", sans-serif;
-  font-weight: 700;
-  font-size: 24px;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  font-size: 19px;
   color: ${props => props.theme.colors.text};
 
   & > a {

@@ -25,17 +25,21 @@ const PostWrapper = styled.div`
 `
 
 const Date = styled.p`
-  margin-bottom: 16px;
-  font-size: 14.4px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
   color: ${props => props.theme.colors.tertiaryText};
 `
 
 const Excerpt = styled.p`
-  margin-bottom: 32px;
+  margin-bottom: 14px;
   line-height: 1.7;
-  font-size: 16px;
+  font-size: 15.5px;
   color: ${props => props.theme.colors.secondaryText};
-  word-break: break-all;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 `
 
 const checkIsScrollAtBottom = () => {
@@ -77,10 +81,10 @@ const PostList = ({ postList }) => {
         return (
           <>
             <PostWrapper>
+              <Date>{date}</Date>
               <Title size="bg">
                 <Link to={slug}>{title}</Link>
               </Title>
-              <Date>{date}</Date>
               {description ? (
                 <Excerpt>{description}</Excerpt>
               ) : (
@@ -90,7 +94,7 @@ const PostList = ({ postList }) => {
             </PostWrapper>
 
             {postCount - 1 !== i && postList.length - 1 !== i && (
-              <Divider mt="48px" mb="32px" />
+              <Divider mt="36px" mb="36px" />
             )}
           </>
         )
